@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>TOPSHOW — бонус</title>
+
+  <!-- Open Graph for nicer previews -->
+  <meta property="og:title" content="TOPSHOW — забери бонус">
+  <meta property="og:description" content="Нажми и активируй промокод: TOPSHOW">
+  <meta property="og:image" content="dragon.png">
+  <meta property="og:type" content="website">
+
+  <!-- Try app deep link first, then web link -->
+  <meta http-equiv="refresh" content="5; url=https://t.me/topshowdg">
+  <link rel="canonical" href="https://t.me/topshowdg">
+
+  <link rel="preload" as="image" href="dragon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function() {
+      // EDIT THESE:
+      var tgChannel = "topshowdg";         // e.g. topshow_channel
+      var tgStartParam = "TOPSHOW";             // optional start payload for bots
+      var fallbackUrl = "https://t.me/" + tgChannel; // web fallback
+
+      // Try to open Telegram app instantly (works best on mobile):
+      var appLink = "tg://resolve?domain=" + tgChannel;
+
+      try {
+        // Prefer replace (no back button loop)
+        window.location.replace(appLink);
+      } catch(e) {
+        window.location.href = appLink;
+      }
+
+      // If the app didn't open in ~800ms, fall back to https (opens Telegram Web / app chooser)
+      setTimeout(function() {
+        try {
+          window.location.replace(fallbackUrl);
+        } catch(e) {
+          window.location.href = fallbackUrl;
+        }
+      }, 800);
+    })();
+  </script>
+  <style>
+    /* Minimal critical styles (rest in styles.css) */
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img src="dragon.png" alt="TOPSHOW Promo" class="hero">
+    <h1>Промокод: <span>TOPSHOW</span></h1>
+    <p class="lead">Нажми кнопку ниже, если переход не открылся автоматически.</p>
+    <a class="cta" href="https://t.me/topshowdg">Открыть в Telegram</a>
+
+    <noscript>
+      <p>JavaScript отключён. Нажмите кнопку выше, чтобы открыть Telegram.</p>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <p>© TOPSHOW</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Clean, simple layout optimized for TikTok in-app browser */
+:root {
+  --radius: 16px;
+  --pad: 18px;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 50% -10%, #2a2a84 0%, #0b0b1e 60%, #06060f 100%);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero {
+  width: min(92vw, 680px);
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+  user-select: none;
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 38px);
+  margin: 8px 0 0;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #ffd24a, #ff7c2a, #ffd24a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  opacity: .9;
+  font-size: clamp(14px, 2.2vw, 18px);
+  margin: 0 0 8px;
+}
+
+.cta {
+  display: inline-block;
+  padding: 16px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffe066, #ff8a3d);
+  color: #101015;
+  font-weight: 800;
+  font-size: clamp(16px, 3vw, 20px);
+  box-shadow: 0 8px 28px rgba(255, 165, 0, .35), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .06s ease, filter .2s ease;
+}
+
+.cta:active { transform: translateY(1px) scale(.99); }
+.cta:hover { filter: brightness(1.05); }
+
+.foot {
+  text-align: center;
+  padding: 16px;
+  opacity: .6;
+  font-size: 12px;
+}
